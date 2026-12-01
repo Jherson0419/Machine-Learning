@@ -2,7 +2,6 @@ import { prepararEntrada, leerImagen } from './preproceso.js';
 import { NOMBRES, U_ACEPTA, U_RECHAZA } from './clases.js';
 
 const $ = (id) => document.getElementById(id);
-const CLAVE_LOG = 'registro_consultas_v1';
 let sesion = null;
 let etiquetas = [];
 
@@ -102,28 +101,6 @@ function mostrar(r, urlFoto) {
   lec.textContent = esOtro ? 'Sin lectura' : 'Confianza ' + pct(p1);
   $('medidor').setAttribute('aria-label', esOtro ? 'Sin lectura: la imagen no parece una hoja de estos cultivos' : `Confianza del modelo: ${pct(p1)}`);
   lam.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  guardarRegistro(clave, p1, est);
-}
-
-function leerLog() {
-  try { return JSON.parse(localStorage.getItem(CLAVE_LOG) || '[]'); } catch { return []; }
-}
-function escribirLog(l) {
-  try { localStorage.setItem(CLAVE_LOG, JSON.stringify(l)); } catch { /* sin almacenamiento */ }
-}
-function guardarRegistro(clase, conf, est) {
-  const l = leerLog();
-  l.push({ fecha: new Date().toISOString(), clase, confianza: +conf.toFixed(4), decision: est });
-  escribirLog(l);
-  resumen();
-}
-function resumen() {
-  const l = leerLog();
-  const r = $('registro-resumen');
-  $('descargar').disabled = $('borrar').disabled = l.length === 0;
-  if (!l.length) { r.textContent = 'Sin consultas todavía.'; return; }
-  const nb = l.filter((x) => x.decision !== 'alta').length;
-  r.textContent = `${l.length} ${l.length === 1 ? 'consulta guardada' : 'consultas guardadas'}; ${nb} (${Math.round(100 * nb / l.length)} %) salieron con baja confianza o no reconocidas.`;
 }
 
 async function alElegir(ev) {
@@ -147,17 +124,7 @@ async function alElegir(ev) {
 
 $('foto-camara').addEventListener('change', alElegir);
 $('foto-galeria').addEventListener('change', alElegir);
-$('descargar').addEventListener('click', () => {
-  const l = leerLog();
-  const csv = 'fecha,clase,confianza,decision\n' + l.map((x) => [x.fecha, x.clase, x.confianza, x.decision].join(',')).join('\n') + '\n';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = 'registro_consultas.csv';
-  a.click();
-});
-$('borrar').addEventListener('click', () => { escribirLog([]); resumen(); });
 
-resumen();
 cargarModelo();
 
 if (new URLSearchParams(location.search).has('debug')) {

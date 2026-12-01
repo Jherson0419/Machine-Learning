@@ -34,7 +34,6 @@ h2 { font-size: 1.25rem; line-height: 1.25; margin: 0 0 .5rem; }
   font: inherit; font-weight: 700; cursor: pointer; text-align: center;
 }
 .boton.principal { background: var(--hoja); color: #fff; flex: 1 1 14rem; font-size: 1.15rem; }
-.boton:disabled { opacity: .45; cursor: not-allowed; }
 .boton:hover:not(:disabled) { filter: brightness(1.08); }
 .boton:active:not(:disabled) { transform: translateY(1px); }
 :focus-visible, input:focus-visible + label { outline: 3px solid var(--foco); outline-offset: 3px; }
@@ -74,8 +73,6 @@ h2 { font-size: 1.25rem; line-height: 1.25; margin: 0 0 .5rem; }
 .texto p, .texto li { max-width: 62ch; }
 .texto ul { padding-left: 1.2rem; }
 .texto li { margin-bottom: .35rem; }
-.secundarias .boton { min-height: 2.75rem; font-weight: 600; }
-.acciones.secundarias { margin-top: .75rem; }
 .pie { padding-top: 1rem; padding-bottom: 3rem; color: var(--tinta-suave); font-size: .9rem; border-top: 1px solid var(--linea); }
 
 @media (min-width: 48rem) {
