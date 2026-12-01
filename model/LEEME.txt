@@ -1,0 +1,2 @@
+Coloca aqui el archivo modelo.onnx (16.6 MB) exportado desde Colab con herramientas/exportar_onnx.py.
+Sin ese archivo la pagina muestra "Falta el archivo model/modelo.onnx".

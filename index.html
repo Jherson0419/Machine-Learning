@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico de hojas: papa, tomate y pimiento</title>
+  <meta name="description" content="Prototipo académico que sugiere si una hoja de papa, tomate o pimiento está sana o tiene una enfermedad. La foto se procesa en tu dispositivo.">
+  <meta name="theme-color" content="#1d5c34">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Hojas de papa, tomate y pimiento</h1>
+    <p>Toma una foto y el modelo sugiere si la hoja está sana o qué enfermedad podría tener. Es un prototipo académico: con fotos reales todavía falla con frecuencia. La foto se procesa en tu dispositivo y no se envía a ningún servidor.</p>
+  </header>
+
+  <main>
+    <section class="captura" aria-labelledby="t-captura">
+      <h2 id="t-captura" class="oculto">Subir una foto</h2>
+      <div class="acciones">
+        <label class="boton principal" for="foto-camara">Tomar foto</label>
+        <input id="foto-camara" type="file" accept="image/*" capture="environment" class="oculto">
+        <label class="boton" for="foto-galeria">Elegir de la galería</label>
+        <input id="foto-galeria" type="file" accept="image/*" class="oculto">
+      </div>
+      <p id="estado-modelo" class="nota" role="status">Cargando el modelo…</p>
+    </section>
+
+    <section id="resultado" class="lamina" hidden aria-live="polite" aria-labelledby="t-resultado">
+      <h2 id="t-resultado" class="oculto">Resultado</h2>
+      <figure class="foto">
+        <img id="vista" alt="La foto que subiste">
+        <figcaption id="tiempo" class="nota"></figcaption>
+      </figure>
+
+      <div class="veredicto" id="veredicto">
+        <p class="estado" id="estado-texto"></p>
+        <p class="titulo-clase" id="clase-texto"></p>
+        <p class="explica" id="explica-texto"></p>
+        <ol class="otras" id="otras" aria-label="Otras clases probables"></ol>
+      </div>
+
+      <div class="medidor" id="medidor" role="img" aria-label="Confianza del modelo">
+        <div class="zona zona-alta"><span>Diagnóstico</span></div>
+        <div class="zona zona-media"><span>Baja confianza</span></div>
+        <div class="zona zona-baja"><span>No reconocido</span></div>
+        <div class="relleno" id="relleno"></div>
+        <div class="marca" style="bottom:90%"><b>90 %</b></div>
+        <div class="marca" style="bottom:70%"><b>70 %</b></div>
+        <div class="lectura" id="lectura"></div>
+      </div>
+    </section>
+
+    <section class="texto" aria-labelledby="t-foto">
+      <h2 id="t-foto">Cómo tomar la foto</h2>
+      <ul>
+        <li>Una sola hoja, de cerca y que llene la mayor parte de la imagen.</li>
+        <li>Con luz natural, sin sombras fuertes y bien enfocada.</li>
+        <li>Si puedes, sobre una superficie lisa: el modelo aprendió con fondos así.</li>
+        <li>Deja la hoja en el centro: la app usa el cuadrado central de la foto.</li>
+      </ul>
+    </section>
+
+    <section class="texto" aria-labelledby="t-limites">
+      <h2 id="t-limites">Qué tan confiable es</h2>
+      <p><strong>Con fotos reales acierta menos de la mitad de las veces.</strong> En 50 imágenes externas de papa, tomate y pimiento (conjunto PlantDoc) acertó el 48 % (24 de 50; el intervalo de confianza va de 35 % a 62 %). La versión anterior, entrenada solo con PlantVillage, acertó el 30 %. Con hojas aisladas sobre fondo uniforme, como las de PlantVillage, rinde cerca del 93–96 %.</p>
+      <p>Lo que sí mejoró es que ahora duda cuando debe. De 50 imágenes, solo 6 recibieron un diagnóstico con confianza alta y 5 eran correctos. Las demás salen como «baja confianza» o «no reconocido». Por eso verás ese aviso con frecuencia: es preferible a un diagnóstico seguro y equivocado.</p>
+      <p><strong>Hojas de otros cultivos:</strong> el 6 % (3 de 50) recibió un diagnóstico con confianza alta, frente al 42 % de la versión anterior. Con cultivos que nunca vio, el rechazo es menor. No se ha probado con fotos propias tomadas en campo.</p>
+      <p>En las imágenes de PlantVillage, antes de este ajuste, el 0.77 % de las hojas enfermas se clasificaron como sanas. Si una planta se ve mal, consulta a un especialista aunque aquí salga «sana».</p>
+      <p>Solo conoce papa, tomate y pimiento. Esta herramienta <strong>no indica tratamientos ni dosis</strong>.</p>
+    </section>
+
+    <section class="texto" aria-labelledby="t-registro">
+      <h2 id="t-registro">Registro de consultas</h2>
+      <p>Guarda en este dispositivo la fecha, la clase y la confianza de cada consulta. No guarda la foto. Sirve para vigilar cuántas consultas salen con baja confianza.</p>
+      <p id="registro-resumen" class="nota">Sin consultas todavía.</p>
+      <div class="acciones secundarias">
+        <button type="button" class="boton" id="descargar" disabled>Descargar registro (CSV)</button>
+        <button type="button" class="boton" id="borrar" disabled>Borrar registro</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Prototipo académico de la UPAO, entrenado con PlantVillage. Apoya la decisión de un especialista agrícola y no la reemplaza.</p>
+  </footer>
+
+  <script src="vendor/ort/ort.wasm.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
